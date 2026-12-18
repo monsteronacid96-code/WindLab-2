@@ -1,0 +1,6 @@
+numpy>=1.24,<3
+trimesh>=4.6,<5
+lxml>=5
+
+scipy>=1.10
+matplotlib>=3.8,<4

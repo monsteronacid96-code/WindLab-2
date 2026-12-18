@@ -1,0 +1,10 @@
+# WindLab 0.6 — unified source prototype
+Default application: app.py. Independent D3Q19 LBM solver in lbm.py, connected to WindLab assembly and atmospheric modules through unified.py. Legacy OpenFOAM integration remains optional source only; not needed by the default application.
+
+Development setup: Python 3.11 64-bit recommended. Install requirements.txt and requirements-step.txt with pip, then run `python app.py`. For experimental GPU use, install a CuPy distribution compatible with your NVIDIA driver/CUDA runtime (not bundled by this build script). CPU is default. Run `python -m unittest discover -s tests`.
+
+CLI smoke test: `python unified.py demo_sphere.stl --resolution 12 --steps 20 --output result.vtk`. STL/OBJ units default to mm; STEP/3MF use embedded units. GUI part transforms use metres, degrees and dimensionless scale; move and rotate are incremental, scale is absolute. Rotation axis uses current part pivot. Reload resets assembly. Output VTK and JSON use wind-aligned coordinates; JSON records world-to-wind rotation. Existing output files are overwritten. Use distinct output names. VTK can be inspected with an external viewer during development.
+
+Windows build: build_windows.ps1 prepares a CPU portable PyInstaller folder, not an installer. Not tested on Windows. No external CFD executable is required. STEP/Gmsh and GPU runtime packaging need verification. Final single offline installer remains pending.
+
+Limitations: experimental laminar BGK solver, periodic transverse boundaries, stationary walls, staircase voxel geometry, no physically matched automotive Reynolds number, no validated forces, no moving ground/wheels, no integrated 3D viewer. Existing physics load integration accepts supplied pressures only. Do not use for engineering decisions. Grid resolution controls uniform spacing along longest dimension; independent XYZ and visualization grids are pending. GUI and GPU not tested. STEP not tested. Legacy OpenFOAM code is retained for reference, not the default solver.
